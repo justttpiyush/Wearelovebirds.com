@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="favicon.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    min-height:100vh;
+    font-family:'Poppins',sans-serif;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    overflow:hidden;
+    transition:background-image 1s ease-in-out;
+}
+
+/* CENTER */
+.center{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* BOX */
+.box{
+    background:rgba(255,255,255,.95);
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    max-width:500px;
+    width:95%;
+}
+
+/* DUDU */
+.dudu{
+    width:130px;
+    margin-bottom:10px;
+}
+
+/* BUTTONS */
+.buttons{
+    margin-top:25px;
+    height:70px;
+    position:relative;
+}
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    color:#fff;
+    position:absolute;
+}
+#yes{background:green;left:50%;transform:translateX(-120%)}
+#no{background:red;left:50%;transform:translateX(20%)}
+
+/* LOVE TEXT */
+.love-text{
+    position:fixed;
+    top:35%;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:32px;
+    color:white;
+    text-shadow:0 0 15px #ff0066;
+    animation:float 3s infinite;
+    display:none;
+    z-index:10;
+}
+@keyframes float{
+    0%,100%{transform:translate(-50%,0)}
+    50%{transform:translate(-50%,-20px)}
+}
+
+/* HEARTS */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:22px;
+    animation:rise 6s linear infinite;
+}
+@keyframes rise{
+    to{transform:translateY(-110vh);opacity:0}
+}
+
+/* LOVE METER */
+.meter{
+    display:none;
+    position:fixed;
+    bottom:60px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(255,255,255,.85);
+    padding:15px;
+    border-radius:15px;
+    width:280px;
+    text-align:center;
+    z-index:10;
+}
+.bar{
+    background:#ddd;
+    height:20px;
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+.fill{
+    height:100%;
+    width:50%;
+    background:linear-gradient(90deg,#ff4d6d,#ff99aa);
+    transition:.3s;
+}
+.controls button{
+    position:static;
+    width:45%;
+    background:#e60073;
+}
+
+/* PAGE 2 — CLEAN & READABLE */
+.page2{
+    display:none;
+    min-height:100vh;
+    padding:40px 20px;
+    text-align:center;
+    background:rgba(0,0,0,0.35);
+}
+
+.page2 p{
+    max-width:700px;
+    margin:auto;
+    font-size:18px;
+    line-height:1.8;
+    color:#ffffff;
+    font-weight:400;
+}
+</style>
+</head>
+
+<body style="background-image:url('bg1.jpeg')">
+
+<audio id="music" loop autoplay>
+<source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="center" id="page1">
+<div class="box" id="box">
+<img src="bubu-dudu-bubu.gif" class="dudu">
+<h1>Will you be my Valentine? 💕</h1>
+
+<div class="buttons">
+<button id="yes">Yes 💖</button>
+<button id="no">No 🙈</button>
+</div>
+</div>
+</div>
+
+<div class="love-text" id="loveText">I love you my sweetheart 💖</div>
+
+<div class="meter" id="meter">
+<h3>How much you love me? 💕</h3>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<p><b id="percent">50%</b> Love</p>
+<div class="controls">
+<button onclick="changeLove(-10)">− Less</button>
+<button onclick="changeLove(10)">+ More</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page2" id="page2">
+<p>
+Hello my cutiepie 💖<br><br>
+i know yr kuch dino se hum dono ke beech bhot si confusions chl rhi thi and uske chakkar mei hum ek dusre se bhot ldd rhe thei know tum bhot sad feel kr rhi thi and alone bhi feel kr rhi thi tumhare mn me ek cunfusion tha jo ki tumhe khud smjh nhi aa rha tha
+but chinta mt kro im only yours and mai humesha hu tumhare sath
+or rahunga tum meri cutiepie ho jis se mei bhot pyar krta hu
+or krta rahunga i lobe you a lot and i will never ever leave you.
+<br><br>
+Happy Valentine’s Day ❤️
+</p>
+</div>
+
+<script>
+
+/* ====== AUDIO: AUTOPLAY SAFELY ====== */
+const music = document.getElementById("music");
+
+// Start muted autoplay (allowed)
+music.play().catch(() => {});
+
+// Unmute + play on FIRST user interaction
+function enableSound() {
+    music.muted = false;
+    music.play().catch(() => {});
+    document.removeEventListener("click", enableSound);
+    document.removeEventListener("touchstart", enableSound);
+}
+
+// Works for mobile + desktop
+document.addEventListener("click", enableSound);
+document.addEventListener("touchstart", enableSound);
+/* SLIDESHOW */
+const images=["bg1.jpeg","bg2.jpeg","bg3.jpeg","bg4.jpeg"];
+let index=0;
+setInterval(()=>{
+    index=(index+1)%images.length;
+    document.body.style.backgroundImage=`url('${images[index]}')`;
+},2000);
+
+/* ELEMENTS */
+const no=document.getElementById('no');
+const yes=document.getElementById('yes');
+const box=document.getElementById('box');
+const loveText=document.getElementById('loveText');
+const meter=document.getElementById('meter');
+const fill=document.getElementById('fill');
+const percent=document.getElementById('percent');
+
+let love=50;
+
+/* NO button escape */
+no.onmouseover=()=>{
+    no.style.transform=`translate(${Math.random()*300-150}px,${Math.random()*150-75}px)`
+}
+
+/* YES click */
+yes.onclick=()=>{
+    box.style.display='none';
+    loveText.style.display='block';
+    meter.style.display='block';
+}
+
+/* LOVE BAR */
+function changeLove(v){
+    love=Math.max(0,Math.min(100,love+v));
+    fill.style.width=love+'%';
+    percent.innerText=love+'%';
+
+    if(love===100){
+        loveText.style.display='none';
+        setTimeout(()=>{
+            document.getElementById('page1').style.display='none';
+            document.getElementById('page2').style.display='block';
+        },1000);
+    }
+}
+
+/* HEARTS */
+setInterval(()=>{
+    const h=document.createElement('div');
+    h.className='heart';
+    h.innerHTML='❤️';
+    h.style.left=Math.random()*100+'vw';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
